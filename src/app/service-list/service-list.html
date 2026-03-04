@@ -1,0 +1,44 @@
+<mat-card class="list-card">
+  <h2>My Booked Services</h2>
+
+  <div *ngIf="isLoading" class="loading">
+    <mat-spinner diameter="40" style="margin: 0 auto 15px;"></mat-spinner>
+    <p>Loading bookings...</p>
+  </div>
+
+  <div *ngIf="!isLoading && bookings.length === 0" class="no-bookings">
+    <p>No bookings found.</p>
+    <button mat-raised-button color="primary" (click)="goBack()">Book Now</button>
+  </div>
+
+  <div *ngIf="!isLoading && bookings.length > 0" class="bookings-list">
+    <mat-card *ngFor="let booking of bookings" class="booking-item">
+      <div class="booking-header">
+        <h3>Booking #{{ booking.id }}</h3>
+        <!-- The chip color and text will now update instantly -->
+        <mat-chip-set>
+           <mat-chip [color]="getStatusColor(booking.status)" selected>
+             {{ booking.status }}
+           </mat-chip>
+        </mat-chip-set>
+      </div>
+      
+      <div class="booking-details">
+        <p><strong>Vehicle:</strong> {{ booking.vehicleNumber }} ({{ booking.vehicleType }})</p>
+        <p><strong>Service:</strong> {{ getServiceTypeName(booking.serviceType) }}</p>
+        <p><strong>Date:</strong> {{ booking.preferredDate | date:'fullDate' }} at {{ booking.preferredTime }}</p>
+      </div>
+
+      <!-- Button disappears instantly because of status check -->
+      <div class="booking-actions" *ngIf="booking.status.toLowerCase() === 'pending'">
+        <button mat-raised-button color="warn" (click)="cancelBooking(booking.id)">
+          Cancel Booking
+        </button>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="actions" *ngIf="!isLoading && bookings.length > 0">
+    <button mat-raised-button color="primary" (click)="goBack()">Book Another Service</button>
+  </div>
+</mat-card>

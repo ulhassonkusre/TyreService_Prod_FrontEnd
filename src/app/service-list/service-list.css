@@ -1,0 +1,69 @@
+.list-card {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.booking-item {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.booking-header h3 {
+  margin: 0;
+  color: #1976d2;
+}
+
+.booking-details p {
+  margin: 8px 0;
+  color: #333;
+}
+
+.booking-details strong {
+  color: #555;
+}
+
+.booking-actions {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.actions {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.loading, .no-bookings {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.no-bookings button {
+  margin-top: 15px;
+}
+
+.bookings-list {
+  margin-top: 20px;
+}
+
+/* Material Chip Colors Override */
+.mat-mdc-chip.mat-primary {
+  --mdc-chip-elevated-container-color: #4caf50;
+  color: white;
+}
+.mat-mdc-chip.mat-accent {
+  --mdc-chip-elevated-container-color: #ff9800;
+  color: white;
+}
+.mat-mdc-chip.mat-warn {
+  --mdc-chip-elevated-container-color: #f44336;
+  color: white;
+}

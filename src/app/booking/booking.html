@@ -1,0 +1,95 @@
+<mat-card class="booking-card">
+  <h2>Book Tyre Service</h2>
+
+  <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()">
+
+    <!-- Vehicle Number -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Vehicle Number</mat-label>
+      <input matInput formControlName="vehicleNumber">
+    </mat-form-field>
+
+    <!-- Vehicle Type -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Vehicle Type</mat-label>
+      <mat-select formControlName="vehicleType">
+        <mat-option value="Car">Car</mat-option>
+        <mat-option value="Bike">Bike</mat-option>
+        <mat-option value="Truck">Truck</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Service Type -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Service Type</mat-label>
+      <mat-select formControlName="serviceType">
+        <mat-option *ngFor="let service of serviceTypes"
+                    [value]="service.id">
+          {{ service.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Date -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Preferred Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="preferredDate">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Time -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Preferred Time</mat-label>
+      <input matInput type="time" formControlName="preferredTime">
+    </mat-form-field>
+
+    <!-- Payment -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Payment Method</mat-label>
+      <mat-select formControlName="paymentMethod">
+        <mat-option *ngFor="let method of paymentMethods"
+                    [value]="method">
+          {{ method }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Notes -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Additional Notes</mat-label>
+      <textarea matInput formControlName="notes"></textarea>
+    </mat-form-field>
+
+    <h3>Select Service Location</h3>
+
+    <button mat-raised-button color="primary"
+            type="button"
+            (click)="getCurrentLocation()">
+      Use My Current Location
+    </button>
+
+    <div class="map-container">
+      <google-map height="400px"
+                  width="100%"
+                  [zoom]="zoom"
+                  [center]="center"
+                  (mapClick)="mapClicked($event)">
+
+        <map-marker *ngIf="markerPosition"
+                    [position]="markerPosition">
+        </map-marker>
+
+      </google-map>
+    </div>
+
+    <button mat-raised-button
+            color="accent"
+            class="submit-btn"
+            type="submit"
+            [disabled]="bookingForm.invalid">
+      Submit Booking
+    </button>
+
+  </form>
+</mat-card>
