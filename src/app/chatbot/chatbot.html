@@ -12,22 +12,22 @@
     </div>
 
     <div class="chat-messages" #chatContainer>
-      <div *ngFor="let msg of messages" 
+      <div *ngFor="let msg of messages"
            [ngClass]="{'message': true, 'bot-message': msg.isBot, 'user-message': !msg.isBot, 'success-message': msg.showSuccess}">
         <div class="message-content">
           <p [innerHtml]="msg.text | lineBreakToBr"></p>
-          
+
           <div *ngIf="msg.isBot && msg.options && !isBookingComplete" class="options-container">
             <button mat-stroked-button *ngFor="let opt of msg.options" (click)="onOptionClick(opt)">{{ opt }}</button>
           </div>
-          
+
           <div *ngIf="msg.isBot && msg.serviceOptions && !isBookingComplete" class="service-options">
             <button mat-stroked-button *ngFor="let s of msg.serviceOptions" (click)="onServiceClick(s.id, s.name)">{{ s.name }}</button>
           </div>
         </div>
         <span class="message-time">{{ msg.timestamp | date:'shortTime' }}</span>
       </div>
-      
+
       <div *ngIf="isTyping" class="message bot-message typing">
         <div class="typing-indicator"><span></span><span></span><span></span></div>
       </div>
@@ -39,7 +39,7 @@
           <mat-icon>my_location</mat-icon> Share Location
         </button>
       </div>
-      
+
       <form [formGroup]="chatForm" (ngSubmit)="sendMessage()" class="chat-form" *ngIf="!isBookingComplete">
         <mat-form-field appearance="outline" class="chat-input">
           <input matInput formControlName="message" placeholder="Type here..." autocomplete="off">
@@ -48,7 +48,7 @@
           <mat-icon>send</mat-icon>
         </button>
       </form>
-      
+
       <div *ngIf="isBookingComplete" class="success-container">
         <mat-icon color="primary">check_circle</mat-icon>
         <p>Booking Complete!</p>
@@ -56,6 +56,15 @@
     </div>
   </mat-card>
 </div>
+
+<!-- Payment Modal -->
+<app-payment 
+  *ngIf="showPayment && currentBookingId"
+  [bookingId]="currentBookingId"
+  [amount]="bookingAmount"
+  (paymentSuccess)="onPaymentSuccess($event)"
+  (paymentClose)="onPaymentClose()">
+</app-payment>
 
 <button mat-fab color="primary" class="chat-toggle-btn" *ngIf="!chatVisible" (click)="openChat()">
   <mat-icon>chat</mat-icon>

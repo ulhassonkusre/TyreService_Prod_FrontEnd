@@ -3,6 +3,10 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { AuthService } from '../services/auth.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-nav-header',
@@ -11,41 +15,34 @@ import { MatButtonModule } from '@angular/material/button';
     CommonModule,
     MatToolbarModule,
     MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
     RouterLink,
     RouterLinkActive
   ],
-  template: `
-    <mat-toolbar color="primary" class="nav-header">
-      <span class="app-title">Tyre Service</span>
-      <span class="spacer"></span>
-      <button mat-button routerLink="/booking" routerLinkActive="active-link">
-        Book Service
-      </button>
-      <button mat-button routerLink="/my-bookings" routerLinkActive="active-link">
-        My Bookings
-      </button>
-    </mat-toolbar>
-  `,
-  styles: [`
-    .nav-header {
-      display: flex;
-      align-items: center;
-      padding: 0 16px;
-    }
-    .app-title {
-      font-size: 1.25rem;
-      font-weight: 500;
-    }
-    .spacer {
-      flex: 1 1 auto;
-    }
-    button {
-      margin-left: 8px;
-    }
-    .active-link {
-      background-color: rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-    }
-  `]
+  templateUrl: './nav-header.html',
+  styleUrls: ['./nav-header.css']
 })
-export class NavHeaderComponent {}
+export class NavHeaderComponent {
+  isAuthenticated$: Observable<boolean>;
+
+  constructor(
+    private router: Router,
+    public authService: AuthService
+  ) {
+    this.isAuthenticated$ = this.authService.isAuthenticated$;
+  }
+
+  onLogout(): void {
+    this.authService.logout().subscribe({
+      complete: () => {
+        this.router.navigate(['/login']);
+      }
+    });
+  }
+
+  getUserName(): string {
+    // Could be extended to store and retrieve user name from auth service
+    return 'User';
+  }
+}

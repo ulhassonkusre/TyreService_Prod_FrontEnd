@@ -1,0 +1,46 @@
+<div class="payment-container">
+  <mat-card class="payment-card">
+    <div class="payment-header">
+      <h2>
+        <mat-icon>payment</mat-icon>
+        Complete Payment
+      </h2>
+      <button mat-icon-button (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="payment-content">
+      <!-- Booking Info -->
+      <div class="booking-info">
+        <h3>Booking #{{ bookingId }}</h3>
+        <p class="amount">Amount: ₹{{ amount }}</p>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isProcessing && paymentStatus === 'pending'" class="loading-state">
+        <mat-spinner diameter="40" class="loading-spinner"></mat-spinner>
+        <p>Opening payment gateway...</p>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="paymentStatus === 'success'" class="success-message">
+        <mat-icon color="primary" class="success-icon">check_circle</mat-icon>
+        <h3>Payment Successful!</h3>
+        <p>Confirming your booking...</p>
+      </div>
+
+      <!-- Fallback Button (if auto-open fails) -->
+      <div *ngIf="!isProcessing && paymentStatus === 'pending'" class="payment-options">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          class="pay-btn"
+          (click)="openRazorpay()">
+          <mat-icon>credit_card</mat-icon>
+          Open Payment Gateway
+        </button>
+      </div>
+    </div>
+  </mat-card>
+</div>

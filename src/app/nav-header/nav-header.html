@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="nav-header">
+  <span class="app-title">Tyre Service</span>
+  <span class="spacer"></span>
+  
+  <ng-container *ngIf="authService.isAuthenticated$ | async">
+    <button mat-button routerLink="/booking" routerLinkActive="active-link">
+      Book Service
+    </button>
+    <button mat-button routerLink="/my-bookings" routerLinkActive="active-link">
+      My Bookings
+    </button>
+    <button mat-button routerLink="/chat" routerLinkActive="active-link">
+      Chat
+    </button>
+    
+    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="User menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+</mat-toolbar>
